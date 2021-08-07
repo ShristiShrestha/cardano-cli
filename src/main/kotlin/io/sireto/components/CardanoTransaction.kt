@@ -1,7 +1,7 @@
 package io.sireto.components
 
-import io.sireto.artano.dto.cardanocli.Token
-import io.sireto.artano.mintserver.dto.cardanocli.TxOutput
+import io.sireto.entities.Token
+import io.sireto.entities.TxOutput
 import io.sireto.entities.MultiReceiver
 import io.sireto.exceptions.BadParamsException
 import io.sireto.utils.MathUtils.truncDecimal

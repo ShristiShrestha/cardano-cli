@@ -1,17 +1,20 @@
-package io.sireto.artano.mintserver.dto.cardanocli
+package io.sireto.entities
 
-import io.sireto.artano.dto.cardanocli.Token
+import io.swagger.annotations.ApiModel
+import io.swagger.annotations.ApiModelProperty
 import java.math.BigDecimal
 
-/**
- * Meta-Inf:
- * @author bipin [bipin@sireto.io]
- * @project artano
- * @company Sireto Technology [info@sireto.io]
- **/
+@ApiModel(value = "Transaction output")
 data class TxOutput(
+        @ApiModelProperty(value = "Tx hash")
         val hash: String,
+
+        @ApiModelProperty(value = "Tx index")
         val index: String,
+
+        @ApiModelProperty(value = "Tx total balance in lovelace")
         val balance: BigDecimal,
+
+        @ApiModelProperty(value = "Tokens associated with the tx")
         val tokens: List<Token>
 )

@@ -1,61 +1,50 @@
 package io.sireto.entities
 
-import io.sireto.artano.mintserver.dto.cardanocli.TxOutput
 import java.math.BigDecimal
 
-/**
- * Meta-Inf:
- * @author bipin [bipin@sireto.io]
- * @project artano
- * @company Sireto Technology [info@sireto.io]
- *
- * Internal DTO classes used to invoke various methods of Cardano CLI Service
- **/
-
-
 data class TxResponse(
-        val fee: BigDecimal,
-        val txId: String
+        val fee: BigDecimal, // txn fee incurred
+        val txId: String // txn id generated
 )
 
 data class MultiReceiver(
-        val address: String,
-        val ada: BigDecimal
+        val address: String, // receiver address
+        val ada: BigDecimal // lovelace to be received by the address
 )
 
 data class UpdateTxn(
-        val adaInputs: List<TxOutput>? = null,
-        val tokenInputs: List<TxOutput>? = null
+        val adaInputs: List<TxOutput>? = null, // update CardanoTransaction ada inputs
+        val tokenInputs: List<TxOutput>? = null // update CardanoTransaction token inputs
 )
 
 data class TxnFiles(
-        val rawTxnFilePath: String,
-        val rawTxnWithFeeFilePath: String,
-        val signedTxnFilePath: String,
-        val protocolJsonFilePath: String
+        val rawTxnFilePath: String, // txn file path without fee inclusion
+        val rawTxnWithFeeFilePath: String, // txn file path with fee included
+        val signedTxnFilePath: String, // txn file path after signing
+        val protocolJsonFilePath: String // txn network protocol json file path
 )
 
 data class TokenMintParams(
-        val mintAddress: String,
-        val policyScriptFiles: List<String>,
-        val policyId: String,
-        val tokenName: String,
-        val tokenAmount: BigDecimal = BigDecimal.ONE,
-        val signingKeyFiles: List<String>,
-        val txnDir: String,
-        val metadataFile: String?
+        val mintAddress: String, // wallet address to mint
+        val policyScriptFiles: List<String>, // witness policy scripts for minting
+        val policyId: String, // generated policy id for token
+        val tokenName: String, // token name
+        val tokenAmount: BigDecimal = BigDecimal.ONE, // token amount to mint
+        val signingKeyFiles: List<String>, // signing key files include token wallet address
+        val txnDir: String, // txn directory for this txn storage
+        val metadataFile: String? // token meta data json file path
 )
 
 //todo: add lovelace to accomodate AdaAndArtaTransferParams
 data class TokenTransferParams(
-        val tokenAddress: String,
-        val receiverAddress: String,
-        val policyScriptFile: String,
-        val tokenName: String,
-        val tokenAmount: BigDecimal,
-        val signingKeyFiles: List<String>,
-        val txnDir: String,
-        val adaAddress: String? =  null
+        val tokenAddress: String, // token origin wallet address
+        val receiverAddress: String, // token receiving wallet address
+        val policyScriptFile: String, // token policy script
+        val tokenName: String, // token name
+        val tokenAmount: BigDecimal, // lovelace to transfer with token
+        val signingKeyFiles: List<String>, // signing key files include token and ada wallet addresses
+        val txnDir: String, // txn directory for this txn storage
+        val adaAddress: String? =  null // separate wallet address to pay for token lovelace
 )
 
 data class AdaTransferParams(

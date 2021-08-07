@@ -2,13 +2,9 @@ package io.sireto.service
 
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.sireto.components.CardanoTransaction
-import io.sireto.artano.dto.cardanocli.*
 import io.sireto.exceptions.CardanoCliException
-import io.sireto.artano.mintserver.dto.cardanocli.TxOutput
-import io.sireto.entities.Utxo
 import io.sireto.components.CardanoProperties
-import io.sireto.entities.MultiReceiver
-import io.sireto.entities.UpdateTxn
+import io.sireto.entities.*
 import io.sireto.exceptions.CardanoBadUtxoException
 import io.sireto.utils.CliExecutor
 import io.sireto.utils.StringUtils
@@ -332,9 +328,9 @@ class CardanoCliServiceImpl(
      */
 
     private fun constructNftAndArtaTransferTxnFile(
-            inputs: List<TxOutput>, from: String, to: String, token: Token, lovelaceAmnt: BigDecimal, fee: BigDecimal, opFilePath: String,
-            artaInputs: List<TxOutput>, fromArtaAddress: String, artaToken: Token,
-            bidViewInputs: List<TxOutput>, bidViewAddress: String,
+        inputs: List<TxOutput>, from: String, to: String, token: Token, lovelaceAmnt: BigDecimal, fee: BigDecimal, opFilePath: String,
+        artaInputs: List<TxOutput>, fromArtaAddress: String, artaToken: Token,
+        bidViewInputs: List<TxOutput>, bidViewAddress: String,
     ): Boolean {
         // remaining nft str from nft inputs/minted  nft address inputs
         val nftStr = getNftStrToAppendForTxn(inputs, token)

@@ -1,6 +1,5 @@
 package io.sireto.exceptions
 
-import io.sireto.artano.exceptions.BaseException
 import org.springframework.http.HttpStatus
 
 /**

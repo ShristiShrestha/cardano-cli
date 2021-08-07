@@ -1,16 +1,9 @@
-package io.sireto.artano.exceptions
+package io.sireto.exceptions
 
-import io.sireto.artano.dtos.common.ErrorDetail
-import io.sireto.artano.dto.common.Response
+import io.sireto.entities.common.ErrorDetail
+import io.sireto.entities.common.Response
 import org.springframework.http.HttpStatus
 
-/**
- * Meta-Inf:
- * @author bipin [bipin@sireto.io]
- * @on 11/23/20
- * @project artano
- * @company Sireto Technology [info@sireto.io]
- **/
 abstract class BaseException(
         val httpStatus: HttpStatus,
         val code: String,
