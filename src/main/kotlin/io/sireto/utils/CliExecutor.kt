@@ -110,7 +110,7 @@ class CliExecutor(private val logProperties: LogProperties) {
             val exportEnv: String = envVars.keys.stream().map { "export $it='${envVars.get(it)}'" }.collect(Collectors.joining("\n"))
             val response = try {
                 // write script content
-                script.writeText(" #!/bin/sh\n$exportEnv\n$this")
+                script.writeText(" #!/bin/sh\n$exportEnv\n$command")
                 // execute script
                 val exec = Runtime.getRuntime().exec("sh -e ${script.absolutePath}")
                 exec.waitFor(30, TimeUnit.SECONDS)
@@ -123,7 +123,7 @@ class CliExecutor(private val logProperties: LogProperties) {
                 // parse error from error stream
                 val error = exec.errorStream.bufferedReader().readText()
                 // form the response object and return
-                if (logProperties.logCardanoCliResponse) logger.info("[CLI $workingDir]<< \n${response} ")
+                if (logProperties.cliResponses) logger.info("[CLI $workingDir]<< \n${response} ")
                 CliResponse(exec.exitValue(), output = response, error = error)
             } finally {
                 // in case of any failure, remove the temporary script file anyway
@@ -145,12 +145,12 @@ class CliExecutor(private val logProperties: LogProperties) {
          */
         private fun log(command: String, response: CliResponse, workingDir: String, forceDisable: Boolean, isScript: Boolean) {
             if (!response.error.isNullOrBlank() && forceDisable) return
-            val showLog = (logProperties.logCardanoCliOutputOnErrorOnly && !response.success)
+            val showLog = (logProperties.onErrorOnly && !response.success)
             // print the command executed
-            if (logProperties.logCardanoCliCommand || showLog)
+            if (logProperties.cliCommands || showLog)
                 logger.info("[CLI${if (isScript) " Script" else ""} $workingDir]>> \n$command")
             // print the resposne
-            if (logProperties.logCardanoCliResponse || showLog)
+            if (logProperties.cliResponses || showLog)
                 logger.info("[CLI $workingDir]<<"
                         + (if (!response.output.isNullOrBlank()) "\n${response.output}" else "")
                         + (if (!response.error.isNullOrBlank()) "\n<EX> ${response.error}" else ""))

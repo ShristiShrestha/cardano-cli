@@ -28,7 +28,7 @@ data class Utxo(
 
     fun tokenMintHash(tokenName: String, policyId: String?) : String?{
         outputs.forEach {
-            if (it.tokens.any { (policyId?.run { it.policyId == this } ?: true) && it.name.equals(tokenName) })
+            if (it.tokens.any { (policyId?.run { it.policyId == this } != false) && it.name.equals(tokenName) })
                 return it.hash
         }
         return null
@@ -110,7 +110,7 @@ data class Utxo(
     }
 
     companion object{
-        fun parseCliOutput(address: String, output: String): Utxo? {
+        fun parseCliOutput(address: String, output: String): Utxo {
             val outputLines = output.split("\n")
             if (outputLines.size < 3 || outputLines[2].isBlank())
                 return Utxo(address = address, totalBalance = BigDecimal.ZERO, outputs = listOf())
