@@ -10,7 +10,7 @@ plugins {
 	"java-library"
 }
 
-group = "io.sireto"
+group = "io.sireto.cardano_cli"
 version = "0.0.1-SNAPSHOT"
 java.sourceCompatibility = JavaVersion.VERSION_11
 
