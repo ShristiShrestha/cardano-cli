@@ -1,7 +1,7 @@
-package io.sireto.exceptions
+package io.sireto.cardano_cli.exceptions
 
-import io.sireto.entities.common.ErrorDetail
-import io.sireto.entities.common.Response
+import io.sireto.cardano_cli.entities.common.ErrorDetail
+import io.sireto.cardano_cli.entities.common.Response
 import org.springframework.http.HttpStatus
 
 abstract class BaseException(

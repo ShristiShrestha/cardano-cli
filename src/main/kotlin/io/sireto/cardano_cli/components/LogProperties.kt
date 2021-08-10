@@ -1,4 +1,4 @@
-package io.sireto.components
+package io.sireto.cardano_cli.components
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 import kotlin.properties.Delegates

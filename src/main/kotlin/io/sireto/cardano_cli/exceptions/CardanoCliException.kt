@@ -1,4 +1,4 @@
-package io.sireto.exceptions
+package io.sireto.cardano_cli.exceptions
 
 import org.springframework.http.HttpStatus
 

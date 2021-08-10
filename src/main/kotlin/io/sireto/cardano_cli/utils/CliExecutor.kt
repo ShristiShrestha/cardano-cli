@@ -1,6 +1,6 @@
-package io.sireto.utils
+package io.sireto.cardano_cli.utils
 
-import io.sireto.components.LogProperties
+import io.sireto.cardano_cli.components.LogProperties
 import org.slf4j.LoggerFactory
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import java.io.File

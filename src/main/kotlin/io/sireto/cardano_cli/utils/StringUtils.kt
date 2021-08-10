@@ -1,4 +1,4 @@
-package io.sireto.utils
+package io.sireto.cardano_cli.utils
 
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken

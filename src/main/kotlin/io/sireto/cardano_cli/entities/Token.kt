@@ -1,4 +1,4 @@
-package io.sireto.entities
+package io.sireto.cardano_cli.entities
 
 import io.swagger.annotations.ApiModel
 import io.swagger.annotations.ApiModelProperty

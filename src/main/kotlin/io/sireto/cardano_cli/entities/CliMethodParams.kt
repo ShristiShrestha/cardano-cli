@@ -1,4 +1,4 @@
-package io.sireto.entities
+package io.sireto.cardano_cli.entities
 
 import java.math.BigDecimal
 
@@ -13,8 +13,8 @@ data class MultiReceiver(
 )
 
 data class UpdateTxn(
-        val adaInputs: List<TxOutput>? = null, // update CardanoTransaction ada inputs
-        val tokenInputs: List<TxOutput>? = null // update CardanoTransaction token inputs
+    val adaInputs: List<TxOutput>? = null, // update CardanoTransaction ada inputs
+    val tokenInputs: List<TxOutput>? = null // update CardanoTransaction token inputs
 )
 
 data class TxnFiles(
@@ -48,10 +48,10 @@ data class TokenTransferParams(
 )
 
 data class AdaTransferParams(
-        val adaAddress: String, // sender address for lovelace
-        val receiverAddress: String? = null, // if only single receiver
-        val lovelace: BigDecimal, // if multi receivers, it amounts to total lovelace
-        val signingKeyFile: String, // sender address signing file key
-        val includeFee: Boolean, // in case of single receiver, should the lovelace amount to include fee
-        val receivers: List<MultiReceiver>? =  null, // in case of multi receivers
+    val adaAddress: String, // sender address for lovelace
+    val receiverAddress: String? = null, // if only single receiver
+    val lovelace: BigDecimal, // if multi receivers, it amounts to total lovelace
+    val signingKeyFile: String, // sender address signing file key
+    val includeFee: Boolean, // in case of single receiver, should the lovelace amount to include fee
+    val receivers: List<MultiReceiver>? =  null, // in case of multi receivers
 )

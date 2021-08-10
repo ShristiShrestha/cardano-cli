@@ -1,4 +1,4 @@
-package io.sireto.utils
+package io.sireto.cardano_cli.utils
 
 import java.math.BigDecimal
 import java.math.RoundingMode
