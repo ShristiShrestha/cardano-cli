@@ -44,7 +44,8 @@ data class TokenTransferParams(
         val tokenAmount: BigDecimal, // lovelace to transfer with token
         val signingKeyFiles: List<String>, // signing key files include token and ada wallet addresses
         val txnDir: String, // txn directory for this txn storage
-        val adaAddress: String? =  null // separate wallet address to pay for token lovelace
+        val adaAddress: String? =  null, // separate wallet address to pay for token lovelace
+        var transferWholeLovelaceWithFee: Boolean = false // include fee in transferring lovelace, no return back to ada address
 )
 
 data class AdaTransferParams(

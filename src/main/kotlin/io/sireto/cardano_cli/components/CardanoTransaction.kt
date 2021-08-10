@@ -116,7 +116,7 @@ data class CardanoTransaction (
         return commandBuilder.toString()
     }
 
-    fun getTokenTransfer(txnFilePath: String): String{
+    fun getTokenTransfer(txnFilePath: String, transferWholeLovelaceWithFee: Boolean = false): String{
         validateTransferToken()
         // true additional lovelace is deducted from
         // separate address
@@ -146,14 +146,18 @@ data class CardanoTransaction (
                 totalBalalnceOfAdaTxns += input.balance
             }
         }
+        // calc lovelace to transfer
+        val lovelaceToTransfer = if(transferWholeLovelaceWithFee) lovelace - fee else lovelace
         // tx out token plus lovelace to receiver
-        commandBuilder.append("--tx-out $receiverAddress+${this.lovelace}+\"${this.tokenAmount} ${this.policyId}.${this.tokenName}\" ")
+        commandBuilder.append("--tx-out $receiverAddress+${lovelaceToTransfer}+\"${tokenAmount} ${this.policyId}.${this.tokenName}\" ")
         // return all input balance to token minted address
         // if separate  ada address is provided
         // else deduct lovelace plus fee
-        val remainingLovelaceInTokenAddress = if(hasSeparateAdaAddress) totalBalanceOfTokenTxns else totalBalanceOfTokenTxns - lovelace - fee
+        val remainingLovelaceInTokenAddress = if(hasSeparateAdaAddress) totalBalanceOfTokenTxns
+            else totalBalanceOfTokenTxns - lovelace - fee
         // deduct lovelace plus fee
-        val remainingLovelaceInAdaAddress = totalBalalnceOfAdaTxns - lovelace - fee
+        val remainingLovelaceInAdaAddress = if(transferWholeLovelaceWithFee) totalBalalnceOfAdaTxns - lovelace
+            else totalBalalnceOfAdaTxns - lovelace - fee
         // return ada and tokens remaining to token minted address
         if (remainingLovelaceInTokenAddress > BigDecimal.ZERO)
             commandBuilder.append("--tx-out $tokenAddress+${remainingLovelaceInTokenAddress}$tokenStr ")

@@ -36,7 +36,7 @@ interface CardanoCliService {
     fun hasHigherVersionNo(): Boolean
     fun runMinFeeCli(opFilePath: String, txOutCount: Int): CardanoCliService
     fun buildTokenMintTxn(opFilePath: String, includePolicy: Boolean = true): CardanoCliService
-    fun buildTokenTransferTxn(opFilePath: String): CardanoCliService
+    fun buildTokenTransferTxn(opFilePath: String, transferWholeLovelaceWithFee: Boolean = false): CardanoCliService
     fun buildAdaTransferTxn(opFilePath: String, includeFee: Boolean, receivers: List<MultiReceiver>?, deductFeeAddress: String?): CardanoCliService
     fun signTxn(unsignedTxnFile: String, outputFile: String): CardanoCliService
     fun submitTxn(txnFile: String)
@@ -200,8 +200,8 @@ class CardanoCliServiceImpl(
             ?: throw CardanoCliException("Failed to create transaction file $opFilePath")
 //        return response.success && response.output?.isBlank() == true
     }
-    override fun buildTokenTransferTxn(opFilePath: String) = apply {
-        val command =  cardanoTransaction.getTokenTransfer(opFilePath)
+    override fun buildTokenTransferTxn(opFilePath: String, tranferWholeLovelaceWithFee: Boolean) = apply {
+        val command =  cardanoTransaction.getTokenTransfer(opFilePath, tranferWholeLovelaceWithFee)
         val response = runCliOrScriptExecution(command, opFilePath)
             ?: throw CardanoCliException("Failed to create transaction file $opFilePath to transfer token.")
         //        return response.success && response.output?.isBlank() == true
